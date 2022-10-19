@@ -1,0 +1,82 @@
+### Step 1: Download some necessary extensions.
+
+![image](https://user-images.githubusercontent.com/25078986/196682524-ba2ffce0-84e6-451c-a194-a37dd2a58a4c.png)
+
+### Step 2: Add “launch.json” and “tasks.json” in “.vscode” folder, create new folders named “vscode-build” (to put the build progress files).
+```
+syclomatic_home
+|-- .vscode
+   |-- launch.json
+   |-- tasks.json
+|-- c2s_install
+|-- vscode-build
+|-- SYCLomatic
+
+```
+launch.json:
+```
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "CMake: Compile and Debug",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/vscode-build/bin/c2s",
+            "args": ["--out-root=${workspaceFolder}/test", "${workspaceFolder}/test/test.cu"],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "preLaunchTask": "ninja",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ]
+        }
+    ]
+}
+```
+tasks.json:
+```
+{
+    "tasks": [
+        {
+            "type": "shell",
+            "label": "cmake",
+            "command": "cmake",
+            "args": [
+                "-G",
+                "Ninja",
+                "-DCMAKE_INSTALL_PREFIX=${workspaceFolder}/.temp",
+                "-DCMAKE_BUILD_TYPE=Debug",
+                "-DLLVM_ENABLE_PROJECTS=\"clang\"",
+                "-DLLVM_TARGETS_TO_BUILD=\"X86;NVPTX\"",
+                "${workspaceFolder}/SYCLomatic/llvm/"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/vscode-build"
+            }
+        },
+        {
+            "label": "ninja",
+            "command": "ninja",
+            "args": ["install-c2s"],
+            "options": {
+                "cwd": "${workspaceFolder}/vscode-build"
+            },
+        }
+    ],
+    "version": "2.0.0"
+}
+```
+
+### Step 3: Chose "CMake: Compile and Debug" and click the green “start” button to start debug.
+
+![image](https://user-images.githubusercontent.com/25078986/196683173-94737351-dbbc-438d-b268-55f705c02e85.png)
+
+
