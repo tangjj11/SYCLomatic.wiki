@@ -23,7 +23,7 @@ launch.json:
             "type": "cppdbg",
             "request": "launch",
             "program": "${workspaceFolder}/vscode-build/bin/c2s",
-            "args": ["--out-root=${workspaceFolder}/test", "${workspaceFolder}/test/test.cu"],
+            "args": ["--out-root=${workspaceFolder}/test", "--no-incremental-migration", "${workspaceFolder}/test/test.cu"],
             "stopAtEntry": false,
             "cwd": "${workspaceFolder}",
             "environment": [],
@@ -52,7 +52,7 @@ tasks.json:
             "args": [
                 "-G",
                 "Ninja",
-                "-DCMAKE_INSTALL_PREFIX=${workspaceFolder}/.temp",
+                "-DCMAKE_INSTALL_PREFIX=${workspaceFolder}/c2s_install",
                 "-DCMAKE_BUILD_TYPE=Debug",
                 "-DLLVM_ENABLE_PROJECTS=\"clang\"",
                 "-DLLVM_TARGETS_TO_BUILD=\"X86;NVPTX\"",
@@ -65,10 +65,11 @@ tasks.json:
         {
             "label": "ninja",
             "command": "ninja",
-            "args": ["install-c2s"],
+            "args": ["install-dpct"],
             "options": {
                 "cwd": "${workspaceFolder}/vscode-build"
             },
+            "dependsOn": ["cmake"]
         }
     ],
     "version": "2.0.0"
