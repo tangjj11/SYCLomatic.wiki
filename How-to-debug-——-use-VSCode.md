@@ -19,17 +19,57 @@ launch.json:
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "CMake: Compile and Debug",
+            "name": "dpct",
             "type": "cppdbg",
             "request": "launch",
             "program": "${workspaceFolder}/vscode-build/bin/c2s",
-            "args": ["--out-root=${workspaceFolder}/test", "--no-incremental-migration", "${workspaceFolder}/test/test.cu"],
+            "args": ["--out-root=${workspaceFolder}/test/out", "--no-incremental-migration", "${workspaceFolder}/test/test.cu", "--format-range=none"],
             "stopAtEntry": false,
             "cwd": "${workspaceFolder}",
             "environment": [],
             "externalConsole": false,
             "MIMode": "gdb",
-            "preLaunchTask": "ninja",
+            "preLaunchTask": "install-dpct",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ]
+        },
+        {
+            "name": "dpct-pkg",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/vscode-build/bin/c2s",
+            "args": ["--in-root=${workspaceFolder}/pkg_test", "--out-root=${workspaceFolder}/pkg_test/out", "--no-incremental-migration", "-p=${workspaceFolder}/pkg_test/build", "--format-range=none"],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "preLaunchTask": "install-dpct",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ]
+        },
+        {
+            "name": "clang",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/vscode-build/bin/clang",
+            "args": ["-Xclang", "-ast-dump", "-fsyntax-only", "${workspaceFolder}/test/test.cu", "-nocudalib"],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "preLaunchTask": "install-clang",
             "setupCommands": [
                 {
                     "description": "Enable pretty-printing for gdb",
@@ -63,9 +103,18 @@ tasks.json:
             }
         },
         {
-            "label": "ninja",
+            "label": "install-dpct",
             "command": "ninja",
             "args": ["install-dpct"],
+            "options": {
+                "cwd": "${workspaceFolder}/vscode-build"
+            },
+            "dependsOn": ["cmake"]
+        },
+        {
+            "label": "install-clang",
+            "command": "ninja",
+            "args": ["install-clang"],
             "options": {
                 "cwd": "${workspaceFolder}/vscode-build"
             },
