@@ -125,8 +125,4 @@ tasks.json:
 }
 ```
 
-### Step 3: Chose "CMake: Compile and Debug" and click the green “start” button to start debug.
-
-![image](https://user-images.githubusercontent.com/25078986/196683173-94737351-dbbc-438d-b268-55f705c02e85.png)
-
-
+### Step 3: Chose "dpct" and click the green “start” button to start debug.
