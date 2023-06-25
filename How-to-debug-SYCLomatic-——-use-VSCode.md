@@ -3,6 +3,7 @@
 * .NET Install Tool for Extension Authors
 * CMake Language Support
 * clangd
+* GDB Debug
 
 ### Step 2: Add “launch.json” and “tasks.json” in “.vscode” folder, create new folders named “vscode-build” (to put the build progress files).
 ```
@@ -21,7 +22,7 @@ launch.json:
     "configurations": [
         {
             "name": "dpct",
-            "type": "cppdbg",
+            "type": "gdb",
             "request": "launch",
             "program": "${workspaceFolder}/vscode-build/bin/dpct",
             "args": ["--out-root=${workspaceFolder}/test/out", "--no-incremental-migration", "${workspaceFolder}/test/test.cu", "--format-range=none"],
@@ -41,7 +42,7 @@ launch.json:
         },
         {
             "name": "dpct-pkg",
-            "type": "cppdbg",
+            "type": "gdb",
             "request": "launch",
             "program": "${workspaceFolder}/vscode-build/bin/dpct",
             "args": ["--in-root=${workspaceFolder}/pkg_test", "--out-root=${workspaceFolder}/pkg_test_out", "--no-incremental-migration", "--process-all", "--format-range=none", "--use-pure-sycl"],
@@ -61,7 +62,7 @@ launch.json:
         },
         {
             "name": "clang-ast",
-            "type": "cppdbg",
+            "type": "gdb",
             "request": "launch",
             "program": "${workspaceFolder}/vscode-build/bin/clang",
             "args": ["-Xclang", "-ast-dump", "-fsyntax-only", "${workspaceFolder}/test/test.cpp", "-nocudalib"],
