@@ -3,7 +3,7 @@
 * .NET Install Tool for Extension Authors
 * CMake Language Support
 * clangd
-* GDB Debug
+* CodeLLDB
 
 ### Step 2: Add “launch.json” and “tasks.json” in “.vscode” folder, create new folders named “vscode-build” (to put the build progress files).
 ```
@@ -22,63 +22,47 @@ launch.json:
     "configurations": [
         {
             "name": "dpct",
-            "type": "gdb",
+            "type": "lldb",
             "request": "launch",
             "program": "${workspaceFolder}/vscode-build/bin/dpct",
-            "args": ["--out-root=${workspaceFolder}/test/out", "--no-incremental-migration", "${workspaceFolder}/test/test.cu", "--format-range=none"],
-            "stopAtEntry": false,
-            "cwd": "${workspaceFolder}",
-            "environment": [],
-            "externalConsole": false,
-            "MIMode": "gdb",
-            "preLaunchTask": "install-dpct",
-            "setupCommands": [
-                {
-                    "description": "Enable pretty-printing for gdb",
-                    "text": "-enable-pretty-printing",
-                    "ignoreFailures": true
-                }
-            ]
+            "args": [
+                "--out-root=${workspaceFolder}/test/out",
+                "--no-incremental-migration",
+                "${workspaceFolder}/test/test.cu",
+                "--format-range=none"
+            ],
+            "preLaunchTask": "install-dpct"
         },
         {
             "name": "dpct-pkg",
-            "type": "gdb",
+            "type": "lldb",
             "request": "launch",
             "program": "${workspaceFolder}/vscode-build/bin/dpct",
-            "args": ["--in-root=${workspaceFolder}/pkg_test", "--out-root=${workspaceFolder}/pkg_test_out", "--no-incremental-migration", "--process-all", "--format-range=none", "--use-pure-sycl"],
-            "stopAtEntry": false,
+            "args": [
+                "--in-root=${workspaceFolder}/pkg_test",
+                "--out-root=${workspaceFolder}/pkg_test_out",
+                "--no-incremental-migration",
+                "--process-all",
+                "--format-range=none",
+                "--use-pure-sycl"
+            ],
             "cwd": "${workspaceFolder}",
-            "environment": [],
-            "externalConsole": false,
-            "MIMode": "gdb",
             "preLaunchTask": "install-dpct",
-            "setupCommands": [
-                {
-                    "description": "Enable pretty-printing for gdb",
-                    "text": "-enable-pretty-printing",
-                    "ignoreFailures": true
-                }
-            ]
         },
         {
             "name": "clang-ast",
-            "type": "gdb",
+            "type": "lldb",
             "request": "launch",
             "program": "${workspaceFolder}/vscode-build/bin/clang",
-            "args": ["-Xclang", "-ast-dump", "-fsyntax-only", "${workspaceFolder}/test/test.cpp", "-nocudalib"],
-            "stopAtEntry": false,
+            "args": [
+                "-Xclang",
+                "-ast-dump",
+                "-fsyntax-only",
+                "${workspaceFolder}/test/test.cpp",
+                "-nocudalib"
+            ],
             "cwd": "${workspaceFolder}",
-            "environment": [],
-            "externalConsole": false,
-            "MIMode": "gdb",
             "preLaunchTask": "install-clang",
-            "setupCommands": [
-                {
-                    "description": "Enable pretty-printing for gdb",
-                    "text": "-enable-pretty-printing",
-                    "ignoreFailures": true
-                }
-            ]
         }
     ]
 }
@@ -107,20 +91,32 @@ tasks.json:
         {
             "label": "install-dpct",
             "command": "ninja",
-            "args": ["-j", "16", "install-dpct"],
+            "args": [
+                "-j",
+                "16",
+                "install-dpct"
+            ],
             "options": {
                 "cwd": "${workspaceFolder}/vscode-build"
             },
-            "dependsOn": ["cmake"]
+            "dependsOn": [
+                "cmake"
+            ]
         },
         {
             "label": "install-clang",
             "command": "ninja",
-            "args": ["-j", "16", "install-clang"],
+            "args": [
+                "-j",
+                "16",
+                "install-clang"
+            ],
             "options": {
                 "cwd": "${workspaceFolder}/vscode-build"
             },
-            "dependsOn": ["cmake"]
+            "dependsOn": [
+                "cmake"
+            ]
         }
     ],
     "version": "2.0.0"
