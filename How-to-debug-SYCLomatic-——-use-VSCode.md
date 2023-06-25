@@ -1,6 +1,8 @@
 ### Step 1: Download some necessary extensions.
 
-![image](https://user-images.githubusercontent.com/25078986/196682524-ba2ffce0-84e6-451c-a194-a37dd2a58a4c.png)
+* .NET Install Tool for Extension Authors
+* CMake Language Support
+* clangd
 
 ### Step 2: Add “launch.json” and “tasks.json” in “.vscode” folder, create new folders named “vscode-build” (to put the build progress files).
 ```
@@ -8,7 +10,6 @@ syclomatic_home
 |-- .vscode
    |-- launch.json
    |-- tasks.json
-|-- c2s_install
 |-- vscode-build
 |-- SYCLomatic
 
@@ -22,7 +23,7 @@ launch.json:
             "name": "dpct",
             "type": "cppdbg",
             "request": "launch",
-            "program": "${workspaceFolder}/vscode-build/bin/c2s",
+            "program": "${workspaceFolder}/vscode-build/bin/dpct",
             "args": ["--out-root=${workspaceFolder}/test/out", "--no-incremental-migration", "${workspaceFolder}/test/test.cu", "--format-range=none"],
             "stopAtEntry": false,
             "cwd": "${workspaceFolder}",
@@ -42,8 +43,8 @@ launch.json:
             "name": "dpct-pkg",
             "type": "cppdbg",
             "request": "launch",
-            "program": "${workspaceFolder}/vscode-build/bin/c2s",
-            "args": ["--in-root=${workspaceFolder}/pkg_test", "--out-root=${workspaceFolder}/pkg_test/out", "--no-incremental-migration", "-p=${workspaceFolder}/pkg_test/build", "--format-range=none"],
+            "program": "${workspaceFolder}/vscode-build/bin/dpct",
+            "args": ["--in-root=${workspaceFolder}/pkg_test", "--out-root=${workspaceFolder}/pkg_test_out", "--no-incremental-migration", "--process-all", "--format-range=none", "--use-pure-sycl"],
             "stopAtEntry": false,
             "cwd": "${workspaceFolder}",
             "environment": [],
@@ -59,11 +60,11 @@ launch.json:
             ]
         },
         {
-            "name": "clang",
+            "name": "clang-ast",
             "type": "cppdbg",
             "request": "launch",
             "program": "${workspaceFolder}/vscode-build/bin/clang",
-            "args": ["-Xclang", "-ast-dump", "-fsyntax-only", "${workspaceFolder}/test/test.cu", "-nocudalib"],
+            "args": ["-Xclang", "-ast-dump", "-fsyntax-only", "${workspaceFolder}/test/test.cpp", "-nocudalib"],
             "stopAtEntry": false,
             "cwd": "${workspaceFolder}",
             "environment": [],
@@ -92,7 +93,7 @@ tasks.json:
             "args": [
                 "-G",
                 "Ninja",
-                "-DCMAKE_INSTALL_PREFIX=${workspaceFolder}/c2s_install",
+                "-DCMAKE_INSTALL_PREFIX=${workspaceFolder}/vscode-build/c2s_install",
                 "-DCMAKE_BUILD_TYPE=Debug",
                 "-DLLVM_ENABLE_PROJECTS=\"clang\"",
                 "-DLLVM_TARGETS_TO_BUILD=\"X86;NVPTX\"",
@@ -105,7 +106,7 @@ tasks.json:
         {
             "label": "install-dpct",
             "command": "ninja",
-            "args": ["install-dpct"],
+            "args": ["-j", "16", "install-dpct"],
             "options": {
                 "cwd": "${workspaceFolder}/vscode-build"
             },
@@ -114,7 +115,7 @@ tasks.json:
         {
             "label": "install-clang",
             "command": "ninja",
-            "args": ["install-clang"],
+            "args": ["-j", "16", "install-clang"],
             "options": {
                 "cwd": "${workspaceFolder}/vscode-build"
             },
@@ -125,4 +126,8 @@ tasks.json:
 }
 ```
 
-### Step 3: Chose "dpct" and click the green “start” button to start debug.
+### Step 3: Chose "dpct" and click the green "start" button to start debug. Set the "clangd" when need auto complete:
+
+* Clangd: Arguments
+
+--compile-commands-dir=${workspaceFolder}/vscode-build
