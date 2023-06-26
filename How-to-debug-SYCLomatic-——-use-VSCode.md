@@ -127,4 +127,14 @@ tasks.json:
 
 * Clangd: Arguments
 
+```
 --compile-commands-dir=${workspaceFolder}/vscode-build
+```
+
+* Clangd: Fallback Flags
+
+```
+-std=c++17
+--cuda-path=/path-to-cuda/ (make sure has a version.txt file)
+--cuda-gpu-arch=sm_70
+```
